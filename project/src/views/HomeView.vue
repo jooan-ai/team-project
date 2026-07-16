@@ -8,7 +8,7 @@ import FloatingChatButton from '../components/FloatingChatButton.vue'
   <main class="home-page">
     <header class="hero">
       <div class="hero-text">
-        <p class="eyebrow">서울 데이트 코스 추천</p>
+        <p class="eyebrow">서울 관광지 리뷰 커뮤니티</p>
         <h1>따뜻한 감성으로 채우는 서울 여행</h1>
         <p class="subtitle">감성 있는 카페, 풍경, 전통 명소까지 한눈에 만나보세요.</p>
       </div>
