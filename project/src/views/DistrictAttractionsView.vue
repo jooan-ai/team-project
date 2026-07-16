@@ -5,15 +5,13 @@
   - 현재 URL의 :district 파라미터를 읽어 해당 자치구를 필터합니다.
   - src/data/seoulAttractions.json을 우선 동적 import하고 없으면 public/data/SeoulAttractions.json을 fetch합니다.
   - 필터 기준: 항목의 addr1 또는 '주소' 필드에 자치구명이 포함된 항목만 사용합니다.
-  - 카드에는 firstimage, title, addr1를 표시하고, firstimage가 없으면 '이미지 없음' 표시.
-  - 카드 클릭 시 contentid로 향후 상세페이지로 이동할 수 있게 라우터 이동을 구현합니다.
+  - 카드 클릭 시 상세 페이지로 이동하는 기능을 제거했습니다.
 */
 
 import { ref, computed, onMounted } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { useRoute } from 'vue-router' // useRouter 제거
 
 const route = useRoute()
-const router = useRouter()
 
 // URL 파라미터에서 자치구명 가져오기 (디코딩)
 const districtParamRaw = route.params.district || route.params.name || ''
@@ -55,11 +53,7 @@ const filteredAttractions = computed(() => {
   })
 })
 
-// 카드 클릭 시 향후 상세페이지로 이동 (contentid 사용)
-function goToDetail(contentid) {
-  if (!contentid) return
-  router.push(`/attraction/${encodeURIComponent(contentid)}`)
-}
+// 상세 페이지 이동 관련 함수 및 router.push 사용 제거
 </script>
 
 <template>
@@ -67,7 +61,6 @@ function goToDetail(contentid) {
     <header class="header">
       <button class="back" @click="$router.back()">← 뒤로</button>
 
-      <!-- 제목과 개수 배지를 같은 줄에 배치 -->
       <div class="title-row">
         <h1 class="page-title">{{ districtName }}의 관광지</h1>
         <span class="count-badge">총 {{ filteredAttractions.length }}곳</span>
@@ -88,7 +81,6 @@ function goToDetail(contentid) {
           class="card"
           role="button"
           tabindex="0"
-          @click="goToDetail(item.contentid)"
         >
           <div class="image-wrap">
             <img v-if="item.firstimage" :src="item.firstimage" :alt="item.title" />
@@ -119,7 +111,6 @@ function goToDetail(contentid) {
 /* 뒤로가기 버튼 기존 스타일 유지 */
 .back { background:none; border:none; cursor:pointer; color:#7b4f2f; font-weight:700; }
 
-/* 제목과 배지를 한 그룹으로 묶음: 가로 배치, 작은 화면에서 wrap 허용 */
 .title-row {
   display: flex;
   align-items: baseline;
@@ -128,10 +119,10 @@ function goToDetail(contentid) {
   min-width: 0;
 }
 
-/* 메인 제목 스타일: 배지보다 크고 강조 */
+/* 제목과 배지 스타일 (기존 요구사항 유지) */
 .page-title {
   margin: 0;
-  font-size: 1.5rem;       /* 제목을 배지보다 크게 설정 */
+  font-size: 1.5rem;
   font-weight: 800;
   color: #333;
   white-space: nowrap;
@@ -140,8 +131,6 @@ function goToDetail(contentid) {
   min-width: 0;
   line-height: 1;
 }
-
-/* 개수 배지: 연한 주황 배경, 갈색 텍스트, 둥근 pill 모양 */
 .count-badge {
   background: #FFE8D6;
   color: #7b4f2f;
@@ -155,7 +144,6 @@ function goToDetail(contentid) {
   margin-top: 2px;
 }
 
-/* 상태/에러 텍스트 */
 .status { color:#666; padding:1rem 0; }
 .status.error { color: #c33; }
 
@@ -171,24 +159,23 @@ function goToDetail(contentid) {
   background: #fff;
   border-radius: 10px;
   overflow: hidden;
-  cursor: pointer;
+  /* cursor 제거: 더 이상 클릭 네비게이션 아님 */
   box-shadow: 0 8px 20px rgba(0,0,0,0.06);
   display:flex;
   flex-direction:column;
   transition: transform .12s ease, box-shadow .12s ease;
 }
+/* hover/focus 비주얼은 유지 */
 .card:focus, .card:hover { transform: translateY(-6px); box-shadow: 0 14px 30px rgba(0,0,0,0.08); }
 
 .image-wrap { width:100%; height:160px; display:flex; align-items:center; justify-content:center; background:#fbf6f1; }
 .image-wrap img { width:100%; height:100%; object-fit:cover; display:block; }
 .no-image { color:#7b4f2f; font-weight:700; }
 
-/* 카드 텍스트 */
 .meta { padding: 0.8rem 1rem; }
 .title { margin:0 0 0.5rem; color:#333; font-size:1.05rem; }
 .addr { margin:0; color:#666; font-size:0.95rem; }
 
-/* 모바일에서 제목과 배지가 자연스럽게 줄바꿈되도록 폰트/패딩 조정 */
 @media (max-width: 480px) {
   .page-title { font-size: 1.15rem; white-space: normal; }
   .count-badge { padding: 4px 8px; font-size: 0.9rem; margin-top: 0; }
