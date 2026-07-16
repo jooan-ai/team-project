@@ -58,7 +58,7 @@ const attractions = computed(() => getAttractionsByDistrict(districtName.value))
 
 <style scoped>
 .district-page { display: grid; gap: 1.2rem; }
-.back-link { color: #9a5f33; text-decoration: none; font-weight: 600; }
+.back-link { color: #7e3f26; text-decoration: none; font-weight: 600; }
 .district-header { background: linear-gradient(135deg, #fff7ec, #f4e0d2); border-radius: 24px; padding: 1.2rem; }
 .district-header h1 { margin: 0 0 0.4rem; color: #7b4f2f; }
 .card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
